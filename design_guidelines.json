@@ -1,0 +1,99 @@
+{
+  "theme": "light",
+  "archetype": "1 (Organic & Earthy)",
+  "colors": {
+    "background": "#FAF7F2",
+    "surface": "#F4EDE3",
+    "primary": "#C57B43",
+    "secondary": "#8B5A33",
+    "text_main": "#2A2624",
+    "text_muted": "#5C5652",
+    "border": "#E5D9C5"
+  },
+  "typography": {
+    "headings": {
+      "font": "Cormorant Garamond",
+      "weights": ["light", "regular", "semibold"],
+      "sizes": {
+        "h1": "text-5xl md:text-6xl tracking-tight leading-none",
+        "h2": "text-3xl md:text-4xl tracking-tight",
+        "h3": "text-2xl",
+        "label": "uppercase text-xs tracking-[0.2em] font-sans"
+      }
+    },
+    "body": {
+      "font": "Outfit",
+      "weights": ["light", "regular", "medium"],
+      "sizes": {
+        "base": "text-base md:text-lg leading-relaxed",
+        "small": "text-sm"
+      }
+    }
+  },
+  "layout": {
+    "spacing": "Generous spacing. Use py-24 for main sections. Use gap-8 or gap-12 in grids.",
+    "grid_strategy": "Asymmetric bento for gallery, staggered overlapping images for About section.",
+    "container": "max-w-7xl mx-auto px-6 md:px-12",
+    "surfaces": "Minimal soft shadows, mostly flat with 1px subtle borders (border-[#E5D9C5]). Slight rounded corners (rounded-xl) for images."
+  },
+  "components": {
+    "header": "Crystal glass effect: backdrop-blur-xl bg-[#FAF7F2]/80 border-b border-[#E5D9C5]/50. Must have desktop nav links and a clear CTA.",
+    "hero": "Asymmetric layout. Text left, large image right with image taking up full height. Max overlay bg-black/20 only if text overlaps image.",
+    "buttons": "Flat background with primary color (#C57B43) and text-white. Hover: slightly darker (#8B5A33) with transform -translate-y-0.5.",
+    "cards": "Cardless or very subtle surface background (#F4EDE3) with no borders to let the food imagery shine.",
+    "form": "Shadcn components, customized to have warm borders and earthy focus rings (focus:ring-[#C57B43])."
+  },
+  "content_requirements": {
+    "bakery_name": "À la Fournée du Village",
+    "address": "63 rue Pierre Timbaud, Gennevilliers",
+    "phone": "06 47 98 40 16",
+    "hours": "Lundi au vendredi : 6h30-20h (Fermé le mercredi) | Samedi-dimanche : 7h-20h",
+    "reviews": "4,1 étoiles (354 avis)",
+    "amenities": "Coin places assises pour manger sur place"
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://images.pexels.com/photos/20602641/pexels-photo-20602641.jpeg",
+        "category": "hero",
+        "description": "Hero section image showcasing fresh breads"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1599819055803-717bba43890f",
+        "category": "products_bread",
+        "description": "Rustic bread for the 'Nos Produits - Pains' section"
+      },
+      {
+        "url": "https://images.pexels.com/photos/13736076/pexels-photo-13736076.jpeg",
+        "category": "products_pastry",
+        "description": "Croissants for the 'Viennoiseries & Pâtisseries' section"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1586765501019-cbe3973ef8fa",
+        "category": "about",
+        "description": "Bread on wooden table for the 'À propos' section"
+      },
+      {
+        "url": "https://images.pexels.com/photos/30846567/pexels-photo-30846567.jpeg",
+        "category": "gallery_1",
+        "description": "Gallery image 1"
+      },
+      {
+        "url": "https://images.pexels.com/photos/20002837/pexels-photo-20002837.jpeg",
+        "category": "gallery_2",
+        "description": "Gallery image 2"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1711672284661-bd70e38f31b2",
+        "category": "gallery_3",
+        "description": "Gallery image 3"
+      }
+    ]
+  },
+  "interactions": {
+    "hover": "All interactive elements must change state visually. Navigation links underline expand, buttons lift slightly.",
+    "scroll": "Use Framer Motion to stagger-fade in sections (y: 20, opacity: 0 to 1).",
+    "test_ids": "Add data-testid to all buttons, links, form inputs (e.g., data-testid='contact-submit-button', data-testid='nav-link-menu')"
+  },
+  "instructions_to_main_agent": "1. Build standard HTML + Tailwind marketing sections. 2. Install lucide-react for icons. 3. Use Shadcn exclusively for the Contact form (Input, Textarea, Button). 4. Use Google Fonts via index.css import for Cormorant Garamond and Outfit. 5. Follow the precise color variables provided. 6. Integrate all French content precisely as specified in 'content_requirements'. Include sections: Accueil, Nos produits, À propos, Galerie, Contact, Horaires & localisation, Témoignages clients / Avis."
+}
