@@ -1,42 +1,49 @@
-import { Check } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { PRODUCTS } from "../data";
+import { Reveal } from "./Reveal";
 
 export const Products = () => {
   return (
-    <section id="produits" data-testid="products-section" className="py-24 bg-[#F4EDE3]">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="max-w-2xl mb-16">
-          <span className="uppercase text-xs tracking-[0.25em] text-[#C57B43] font-medium">Notre savoir-faire</span>
-          <h2 className="font-heading text-4xl md:text-5xl font-semibold tracking-tight text-[#2A2624] mt-3">
-            Nos produits
-          </h2>
-          <p className="mt-4 text-[#5C5652] text-lg">
+    <section id="produits" data-testid="products-section" className="py-24 md:py-32">
+      <div className="max-w-[1280px] mx-auto px-6 md:px-10">
+        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 md:mb-20">
+          <div className="max-w-xl">
+            <span className="label-eyebrow">Notre vitrine</span>
+            <h2 className="font-heading font-light text-4xl md:text-5xl lg:text-[3.5rem] leading-[1.02] text-[#1E1A17] mt-4">
+              Nos produits
+            </h2>
+          </div>
+          <p className="text-[#6B635C] text-base leading-relaxed max-w-sm md:text-right">
             Des recettes traditionnelles, des ingrédients sélectionnés et une cuisson sur place tout au long de la journée.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
           {PRODUCTS.map((p, idx) => (
-            <article
-              key={p.title}
-              data-testid={`product-card-${idx}`}
-              className="group bg-[#FAF7F2] rounded-2xl overflow-hidden border border-[#E5D9C5] hover:-translate-y-1.5 hover:shadow-xl transition-all duration-300"
-            >
-              <div className="aspect-[4/3] overflow-hidden">
-                <img src={p.img} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-              </div>
-              <div className="p-7">
-                <h3 className="font-heading text-2xl font-semibold text-[#2A2624]">{p.title}</h3>
-                <p className="mt-2 text-[#5C5652] text-sm leading-relaxed">{p.desc}</p>
-                <ul className="mt-5 space-y-2">
-                  {p.items.map((it) => (
-                    <li key={it} className="flex items-center gap-2 text-sm text-[#2A2624]">
-                      <Check className="w-4 h-4 text-[#C57B43]" /> {it}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </article>
+            <Reveal key={p.title} delay={(idx % 3) * 0.08}>
+              <article
+                data-testid={`product-card-${idx}`}
+                className="group relative rounded-[18px] overflow-hidden aspect-[4/5] cursor-pointer"
+              >
+                <img
+                  src={p.img}
+                  alt={p.title}
+                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.06] transition-transform duration-[900ms] ease-out"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+                <div className="absolute inset-0 p-6 flex flex-col justify-end">
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-heading text-2xl font-medium text-white">{p.title}</h3>
+                    <span className="w-9 h-9 rounded-full border border-white/25 flex items-center justify-center group-hover:bg-white group-hover:border-white transition-all duration-400">
+                      <ArrowUpRight className="w-4 h-4 text-white group-hover:text-[#1E1A17] transition-colors" strokeWidth={1.75} />
+                    </span>
+                  </div>
+                  <p className="mt-2 text-white/75 text-[13px] leading-relaxed max-w-xs opacity-0 group-hover:opacity-100 translate-y-1.5 group-hover:translate-y-0 transition-all duration-500">
+                    {p.desc}
+                  </p>
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>

@@ -1,72 +1,77 @@
-import { Clock, MapPin, Phone } from "lucide-react";
+import { Clock, MapPin, Phone, ArrowRight, Sunrise } from "lucide-react";
 import { BAKERY } from "../data";
+import { Reveal } from "./Reveal";
 
 export const HoursLocation = () => {
-  const today = new Date().getDay(); // 0 Sun .. 6 Sat
-  const map = [6, 0, 1, 2, 3, 4, 5]; // index in BAKERY.hours for JS day
+  const today = new Date().getDay();
+  const map = [6, 0, 1, 2, 3, 4, 5];
   const todayIdx = map[today];
 
   return (
-    <section id="horaires" data-testid="hours-section" className="py-24 bg-[#F4EDE3]">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 grid lg:grid-cols-2 gap-10">
-        <div>
-          <span className="uppercase text-xs tracking-[0.25em] text-[#C57B43] font-medium">Infos pratiques</span>
-          <h2 className="font-heading text-4xl md:text-5xl font-semibold tracking-tight text-[#2A2624] mt-3">
+    <section id="horaires" data-testid="hours-section" className="py-24 md:py-32 bg-[#FAF7F3]">
+      <div className="max-w-[1280px] mx-auto px-6 md:px-10 grid lg:grid-cols-2 gap-12 lg:gap-16 items-stretch">
+        <Reveal>
+          <span className="label-eyebrow">Infos pratiques</span>
+          <h2 className="font-heading font-light text-4xl md:text-5xl lg:text-[3.5rem] leading-[1.02] text-[#1E1A17] mt-4">
             Horaires & accès
           </h2>
+          <p className="mt-5 flex items-start gap-2.5 text-[#6B635C] text-base leading-relaxed max-w-md">
+            <Sunrise className="w-5 h-5 text-[#B07A4B] shrink-0 mt-0.5" strokeWidth={1.5} />
+            Ouvert tôt le matin pour vous accueillir dès le début de la journée.
+          </p>
 
-          <div className="mt-8 bg-[#FAF7F2] border border-[#E5D9C5] rounded-2xl p-7">
-            <div className="flex items-center gap-2 mb-5">
-              <Clock className="w-5 h-5 text-[#C57B43]" />
-              <h3 className="font-heading text-2xl font-semibold text-[#2A2624]">Nos horaires</h3>
+          <div className="mt-8 card-soft p-7">
+            <div className="flex items-center gap-2 mb-5 text-[#1E1A17]">
+              <Clock className="w-4 h-4 text-[#B07A4B]" strokeWidth={1.75} />
+              <h3 className="font-heading text-lg font-medium">Nos horaires</h3>
             </div>
-            <ul className="divide-y divide-[#E5D9C5]">
+            <ul className="divide-y divide-[#F0E9DD]">
               {BAKERY.hours.map((h, i) => (
                 <li
                   key={h.day}
                   data-testid={`hours-row-${i}`}
-                  className={`flex justify-between py-2.5 text-sm ${i === todayIdx ? "font-semibold text-[#C57B43]" : "text-[#2A2624]"}`}
+                  className={`flex justify-between py-2.5 text-sm ${i === todayIdx ? "font-semibold text-[#1E1A17]" : "text-[#5C544C]"}`}
                 >
                   <span>{h.day}{i === todayIdx ? " · Aujourd'hui" : ""}</span>
-                  <span className={h.closed ? "text-[#b04a3a]" : ""}>{h.time}</span>
+                  <span className={h.closed ? "text-[#B0563F]" : ""}>{h.time}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="mt-6 grid sm:grid-cols-2 gap-4">
-            <a href={BAKERY.phoneHref} data-testid="phone-link" className="flex items-center gap-3 bg-[#FAF7F2] border border-[#E5D9C5] rounded-xl p-4 hover:border-[#C57B43] transition-colors">
-              <Phone className="w-5 h-5 text-[#C57B43]" />
+          <div className="mt-5 grid sm:grid-cols-2 gap-3">
+            <a href={BAKERY.phoneHref} data-testid="phone-link" className="card-soft flex items-center gap-3 p-4 hover:-translate-y-0.5">
+              <Phone className="w-4 h-4 text-[#B07A4B]" strokeWidth={1.75} />
               <div>
-                <p className="text-xs text-[#5C5652]">Téléphone</p>
-                <p className="font-medium text-[#2A2624]">{BAKERY.phone}</p>
+                <p className="text-[11px] uppercase tracking-wider text-[#9A9088]">Téléphone</p>
+                <p className="font-medium text-[#1E1A17] text-sm">{BAKERY.phone}</p>
               </div>
             </a>
-            <a
-              href="https://www.google.com/maps/search/?api=1&query=63+rue+Pierre+Timbaud+Gennevilliers"
-              target="_blank" rel="noopener noreferrer"
-              data-testid="address-link"
-              className="flex items-center gap-3 bg-[#FAF7F2] border border-[#E5D9C5] rounded-xl p-4 hover:border-[#C57B43] transition-colors"
-            >
-              <MapPin className="w-5 h-5 text-[#C57B43]" />
+            <a href={BAKERY.mapsUrl} target="_blank" rel="noopener noreferrer" data-testid="address-link" className="card-soft flex items-center gap-3 p-4 hover:-translate-y-0.5">
+              <MapPin className="w-4 h-4 text-[#B07A4B]" strokeWidth={1.75} />
               <div>
-                <p className="text-xs text-[#5C5652]">Adresse</p>
-                <p className="font-medium text-[#2A2624] text-sm">{BAKERY.address}</p>
+                <p className="text-[11px] uppercase tracking-wider text-[#9A9088]">Adresse</p>
+                <p className="font-medium text-[#1E1A17] text-sm leading-snug">{BAKERY.address}</p>
               </div>
             </a>
           </div>
-        </div>
 
-        <div className="rounded-2xl overflow-hidden border border-[#E5D9C5] min-h-[420px]">
+          <a href={BAKERY.mapsUrl} target="_blank" rel="noopener noreferrer" data-testid="directions-button" className="btn-dark mt-5 group">
+            Obtenir l'itinéraire
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" strokeWidth={2} />
+          </a>
+        </Reveal>
+
+        <Reveal delay={0.12} className="rounded-[18px] overflow-hidden border border-[#ECE4D8] min-h-[460px]">
           <iframe
             title="Localisation"
             data-testid="map-iframe"
             src="https://www.google.com/maps?q=63+rue+Pierre+Timbaud+Gennevilliers&output=embed"
-            className="w-full h-full min-h-[420px]"
+            className="w-full h-full min-h-[460px] grayscale-[0.15]"
             style={{ border: 0 }}
             loading="lazy"
           />
-        </div>
+        </Reveal>
       </div>
     </section>
   );

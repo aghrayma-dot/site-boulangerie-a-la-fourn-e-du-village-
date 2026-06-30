@@ -3,6 +3,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { Products } from "@/components/Products";
+import { WhyUs } from "@/components/WhyUs";
 import { About } from "@/components/About";
 import { Gallery } from "@/components/Gallery";
 import { Reviews } from "@/components/Reviews";
@@ -12,11 +13,12 @@ import { Footer } from "@/components/Footer";
 
 function App() {
   return (
-    <div className="App bg-[#FAF7F2]">
+    <div className="App bg-white text-[#1E1A17] antialiased">
       <Navbar />
       <main>
         <Hero />
         <Products />
+        <WhyUs />
         <About />
         <Gallery />
         <Reviews />
@@ -24,7 +26,7 @@ function App() {
         <Contact />
       </main>
       <Footer />
-      <Toaster position="top-center" richColors />
+      <Toaster position="top-center" />
     </div>
   );
 }

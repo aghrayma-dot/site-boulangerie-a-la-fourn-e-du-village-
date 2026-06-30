@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Manrope:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,39 +6,42 @@
 
 body {
   margin: 0;
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Manrope', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #FAF7F2;
-  color: #2A2624;
+  background-color: #FFFFFF;
+  color: #1E1A17;
+  letter-spacing: -0.01em;
 }
 
 .font-heading {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Fraunces', serif;
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
 }
 
 @layer base {
   :root {
-    --background: 38 33% 96%;
-    --foreground: 24 6% 15%;
-    --card: 36 35% 92%;
-    --card-foreground: 24 6% 15%;
-    --popover: 38 33% 96%;
-    --popover-foreground: 24 6% 15%;
-    --primary: 27 53% 52%;
-    --primary-foreground: 38 33% 96%;
-    --secondary: 27 46% 37%;
-    --secondary-foreground: 38 33% 96%;
-    --muted: 36 35% 92%;
-    --muted-foreground: 27 6% 34%;
-    --accent: 36 35% 88%;
-    --accent-foreground: 24 6% 15%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 36 38% 84%;
-    --input: 36 38% 84%;
-    --ring: 27 53% 52%;
-    --radius: 0.75rem;
+    --background: 0 0% 100%;
+    --foreground: 24 12% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 24 12% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 24 12% 10%;
+    --primary: 24 12% 10%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 36 30% 94%;
+    --secondary-foreground: 24 12% 10%;
+    --muted: 36 25% 95%;
+    --muted-foreground: 27 7% 40%;
+    --accent: 36 30% 92%;
+    --accent-foreground: 24 12% 10%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 35 28% 89%;
+    --input: 35 28% 89%;
+    --ring: 27 40% 45%;
+    --radius: 0.625rem;
   }
 }
 
@@ -51,13 +54,43 @@ body {
   }
 }
 
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 text-sm font-medium rounded-[10px] px-5 py-2.5 transition-all duration-300 ease-out;
+  }
+  .btn-dark {
+    @apply btn bg-[#1E1A17] text-white hover:-translate-y-0.5;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .btn-dark:hover { box-shadow: 0 10px 24px -10px rgba(0,0,0,0.45); }
+  .btn-outline-dark {
+    @apply btn border border-[#1E1A17]/15 text-[#1E1A17] hover:border-[#1E1A17]/35 hover:bg-[#1E1A17]/[0.03];
+  }
+  .btn-light {
+    @apply btn bg-white/95 text-[#1E1A17] hover:-translate-y-0.5;
+  }
+  .btn-ghost-light {
+    @apply btn border border-white/30 text-white hover:bg-white/10 backdrop-blur-sm;
+  }
+  .card-soft {
+    @apply bg-white border border-[#ECE4D8] rounded-2xl;
+    box-shadow: 0 1px 2px rgba(28,24,20,0.03);
+    transition: box-shadow .4s ease, transform .4s ease;
+  }
+  .card-soft:hover {
+    box-shadow: 0 24px 60px -28px rgba(28,24,20,0.22);
+  }
+  .hairline { @apply border-[#ECE4D8]; }
+}
+
+.label-eyebrow {
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  font-weight: 600;
+  color: #B07A4B;
 }
 
 @layer base {
-    [data-debug-wrapper="true"] {
-        display: contents !important;
-    }
+  [data-debug-wrapper="true"] { display: contents !important; }
 }

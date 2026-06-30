@@ -1,12 +1,13 @@
 export const BAKERY = {
-  name: "À la Fournée du Village",
+  name: "La Fournée du Village",
   tagline: "Boulangerie artisanale",
   address: "63 rue Pierre Timbaud, 92230 Gennevilliers",
   phone: "06 47 98 40 16",
   phoneHref: "tel:+33647984016",
+  mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=63+rue+Pierre+Timbaud+92230+Gennevilliers",
   rating: 4.1,
   reviewsCount: 354,
-  amenity: "Coin places assises pour manger sur place",
+  amenity: "Coin avec places assises pour manger sur place",
   hours: [
     { day: "Lundi", time: "6h30 – 20h" },
     { day: "Mardi", time: "6h30 – 20h" },
@@ -20,8 +21,6 @@ export const BAKERY = {
 
 export const IMAGES = {
   hero: "https://images.pexels.com/photos/20602641/pexels-photo-20602641.jpeg",
-  bread: "https://images.unsplash.com/photo-1559811814-e2c57b5e69df?crop=entropy&cs=srgb&fm=jpg&q=85",
-  pastry: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?crop=entropy&cs=srgb&fm=jpg&q=85",
   about: "https://images.unsplash.com/photo-1586765501019-cbe3973ef8fa",
   interior: "https://images.unsplash.com/photo-1536782896453-61d09f3aaf3e?crop=entropy&cs=srgb&fm=jpg&q=85",
   gallery: [
@@ -36,22 +35,34 @@ export const IMAGES = {
 
 export const PRODUCTS = [
   {
-    title: "Les Pains",
-    desc: "Baguette tradition, pain de campagne au levain, pains spéciaux. Cuits sur place chaque matin.",
+    title: "Baguettes",
+    desc: "Baguette tradition à la croûte dorée et la mie alvéolée, cuite sur place chaque jour.",
     img: "https://images.unsplash.com/photo-1559811814-e2c57b5e69df?crop=entropy&cs=srgb&fm=jpg&q=85",
-    items: ["Baguette tradition", "Pain au levain", "Pain de campagne", "Pains spéciaux"],
+  },
+  {
+    title: "Pains spéciaux",
+    desc: "Pain au levain, pain de campagne, céréales et graines pour tous les goûts.",
+    img: "https://images.pexels.com/photos/30632198/pexels-photo-30632198.jpeg",
   },
   {
     title: "Viennoiseries",
     desc: "Croissants pur beurre, pains au chocolat et chaussons feuilletés à la main.",
     img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?crop=entropy&cs=srgb&fm=jpg&q=85",
-    items: ["Croissant pur beurre", "Pain au chocolat", "Chausson aux pommes", "Pain aux raisins"],
   },
   {
     title: "Pâtisseries",
     desc: "Tartes de saison, éclairs et entremets préparés avec des produits frais.",
-    img: "https://images.pexels.com/photos/13736076/pexels-photo-13736076.jpeg",
-    items: ["Tartes de saison", "Éclairs", "Entremets", "Flan maison"],
+    img: "https://images.unsplash.com/photo-1670819916757-e8d5935a6c65?crop=entropy&cs=srgb&fm=jpg&q=85",
+  },
+  {
+    title: "Sandwichs",
+    desc: "Sandwichs gourmands sur pain frais, parfaits pour une pause déjeuner.",
+    img: "https://images.unsplash.com/photo-1655279562015-047c3da9a271?crop=entropy&cs=srgb&fm=jpg&q=85",
+  },
+  {
+    title: "Boissons",
+    desc: "Café, thé et boissons fraîches à savourer sur place ou à emporter.",
+    img: "https://images.unsplash.com/photo-1769542856662-b0f524e53101?crop=entropy&cs=srgb&fm=jpg&q=85",
   },
 ];
 

@@ -17,6 +17,9 @@ Site vitrine moderne & élégant pour la boulangerie "À la Fournée du Village"
 - Navbar sticky glass + mobile menu, Hero asymétrique, Nos Produits (3 cartes), À Propos, Galerie bento, Avis clients, Horaires & Localisation (carte Google), Formulaire de contact, Footer.
 - Backend contact API: stores to Mongo, sends email via Resend if keys set.
 
+## Refonte design premium (2026-06-30)
+- Style éditorial haut de gamme : typo Fraunces (serif display) + Manrope (UI), boutons fins (radius 10px), cartes légères ombres douces, navbar transparente → glass au scroll, sections alternées blanc/crème, contraste renforcé, animations Framer Motion conservées. Structure & data-testids inchangés.
+
 ## Backlog / Next
 - P1: Ajouter clé RESEND_API_KEY + OWNER_EMAIL pour activer l'envoi d'email réel.
 - P2: Menu PDF téléchargeable, page commande/réservation, multilingue.
